@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كورس أساسيات الحاسوب</title>
+<style>
+  body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f5f7fa;
+    color:#0f172a;
+    direction:rtl;
+  }
+  header{
+    background:#1e40af;
+    color:#fff;
+    padding:20px;
+    text-align:center;
+  }
+  header h1{margin:0;font-size:24px}
+  main{padding:20px;max-width:900px;margin:auto}
+  h2{color:#1e40af;margin-top:30px}
+  section{
+    background:white;
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  }
+  a.back{
+    display:inline-block;
+    margin:20px 0;
+    text-decoration:none;
+    color:white;
+    background:#10b981;
+    padding:10px 16px;
+    border-radius:8px;
+  }
+  iframe{
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    border-radius:10px;
+    border:none;
+  }
+
+  /* تنسيق أزرار الاختبار */
+  #quiz button {
+    margin:6px;
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#1e40af;
+    color:white;
+    font-size:15px;
+    transition:0.2s;
+  }
+  #quiz button:hover {
+    background:#2563eb;
+  }
+
+  footer{
+    text-align:center;
+    padding:20px;
+    color:#fff;
+    background:#1e40af;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>كورس أساسيات الحاسوب 💻</h1>
+  <p>ابدأ رحلتك في عالم الإعلام الآلي</p>
+</header>
+
+<main>
+  <a href="index.html" class="back">⬅ العودة إلى الصفحة الرئيسية</a>
+
+  <section>
+    <h2>🔹 مقدمة</h2>
+    <p>
+      هذا الكورس يهدف إلى تعليمك أساسيات التعامل مع الحاسوب من البداية.
+      ستتعلم مكونات الحاسوب، أنظمة التشغيل، إدارة الملفات، والأمان الرقمي.
+    </p>
+  </section>
+
+  <section>
+    <h2>🧠 الدرس 1: ما هو الحاسوب؟</h2>
+    <p>
+      الحاسوب هو جهاز إلكتروني يعالج البيانات ليحوّلها إلى معلومات مفهومة.
+      يتكوّن من مكوّنات مادية (Hardware) مثل الشاشة ولوحة المفاتيح،
+      ومكوّنات برمجية (Software) مثل نظام التشغيل والتطبيقات.
+    </p>
+    <iframe src="https://www.youtube.com/embed/pcW5Fz0Ly58" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>⚙️ الدرس 2: مكونات الحاسوب</h2>
+    <ul>
+      <li>وحدة المعالجة المركزية (CPU)</li>
+      <li>الذاكرة العشوائية (RAM)</li>
+      <li>وحدة التخزين (Hard Disk / SSD)</li>
+      <li>الشاشة، لوحة المفاتيح، الفأرة</li>
+    </ul>
+    <iframe src="https://www.youtube.com/embed/L6Y9zEwZ7v0" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🗂️ الدرس 3: أنظمة التشغيل</h2>
+    <p>
+      نظام التشغيل هو البرنامج الأساسي الذي يدير الحاسوب.
+      من أشهر الأنظمة: Windows، Linux، macOS.
+    </p>
+    <iframe src="https://www.youtube.com/embed/EcP1tHJUv88" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🔐 الدرس 4: الأمان الرقمي</h2>
+    <p>
+      تعلم كيف تحمي بياناتك، تستخدم كلمات مرور قوية، وتتعامل مع الفيروسات وبرامج الحماية.
+    </p>
+    <iframe src="https://www.youtube.com/embed/fu9V0W7c2r0" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🎯 الخلاصة</h2>
+    <p>
+      الآن أصبحت تعرف مكونات الحاسوب، نظام التشغيل، وكيف تحمي نفسك رقمياً.
+      جاهز الآن للانتقال إلى الكورسات المتقدمة مثل <strong>البرمجة</strong> و<strong>تصميم المواقع</strong>.
+    </p>
+  </section>
+
+  <!-- 🧩 قسم الاختبار -->
+  <section id="quiz">
+    <h2>🧠 اختبار قصير</h2>
+    <p>اختر الإجابة الصحيحة: أيٌّ من الآتي يُعتبر مكونًا ماديًا (Hardware)؟</p>
+
+    <button onclick="checkAnswer(true)">🖥️ الشاشة</button>
+    <button onclick="checkAnswer(false)">🧩 نظام التشغيل</button>
+    <button onclick="checkAnswer(false)">📁 الملفات</button>
+
+    <p id="result" style="margin-top:15px;font-weight:bold;"></p>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 موقع مهدي — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function checkAnswer(isCorrect) {
+  const result = document.getElementById('result');
+  if (isCorrect) {
+    result.textContent = "إجابة صحيحة 🎉 أحسنت!";
+    result.style.color = "green";
+  } else {
+    result.textContent = "إجابة خاطئة ❌ حاول مرة أخرى";
+    result.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>

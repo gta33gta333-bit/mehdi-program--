@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>موقع مهدي — المكتبة التعليمية</title>
+<style>
+  :root{
+    --blue:#1e40af;
+    --blue-2:#3b82f6;
+    --green:#10b981;
+    --bg:#f0f2f5;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#556577;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    direction:rtl;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* رأس */
+  header{
+    background:linear-gradient(90deg,var(--blue),var(--blue-2));
+    color:white;
+    padding:28px 16px;
+    text-align:center;
+  }
+  header h1{margin:0;font-size:28px}
+  header p{margin:6px 0 0;color:rgba(255,255,255,0.9)}
+
+  /* الحاوية الرئيسية */
+  .wrap{width:95%;max-width:1100px;margin:20px auto 60px}
+
+  /* شريط البحث والزر */
+  .toprow{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin:16px 0 22px;
+    flex-wrap:wrap;
+  }
+  .search{
+    flex:1;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .search input{
+    flex:1;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #d6dbe6;
+    background:white;
+    outline:none;
+    font-size:15px;
+  }
+  .search button{
+    padding:10px 14px;
+    border-radius:10px;
+    border:none;
+    background:var(--green);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .add-btn{
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--blue);
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+  }
+
+  /* شبكة الكروت */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-height:150px;
+    transition:transform .13s ease, box-shadow .13s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(15,23,42,0.08) }
+  .card h3{ margin:0; color:var(--blue) }
+  .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.4 }
+  .card .actions{
+    margin-top:auto; display:flex; gap:8px; align-items:center;
+  }
+  .btn-primary{
+    padding:9px 12px; border-radius:8px; border:none;
+    background:var(--green); color:white; cursor:pointer; text-decoration:none; font-weight:600;
+  }
+  .btn-outline{
+    padding:8px 12px; border-radius:8px; border:1px solid #d6dbe6; background:transparent; color:var(--text); cursor:pointer; text-decoration:none;
+  }
+
+  /* تذييل */
+  footer{
+    text-align:center;
+    padding:22px 10px;
+    color:#fff;
+    background:var(--blue);
+    margin-top:40px;
+  }
+  footer p{margin:0;font-size:14px}
+
+  /* responsive tweaks */
+  @media (max-width:520px){
+    header h1{font-size:20px}
+    .search input{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>موقع مهدي لتعليم الإعلام الآلي</h1>
+  <p>مكتبة كورسات متكاملة — من الصفر حتى الاحتراف</p>
+</header>
+
+<main class="wrap">
+
+  <!-- شريط بحث/فلترة -->
+  <div class="toprow">
+    <div class="search">
+      <input id="q" placeholder="ابحث عن كورس — مثال: برمجة, Python, تصميم..." />
+      <button onclick="filterCourses()">بحث</button>
+    </div>
+    <!-- إضافة كورس (يمكن لاحقًا ربطها بلوحة تحكم) -->
+    <button class="add-btn" onclick="alert('يمكنك إضافة كورسات عبر تحرير ملفات HTML في المجلد')">أضف كورس جديد</button>
+  </div>
+
+  <!-- وصف قصير -->
+  <section style="margin-bottom:12px">
+    <strong>نظرة عامة:</strong>
+    <span style="color:var(--muted)">اختر كورسًا للبدء. كل كورس يفتح صفحة خاصة تحتوي على دروس وفيديوهات وتمارين.</span>
+  </section>
+
+  <!-- شبكة الكورسات -->
+  <section class="grid" id="coursesGrid">
+
+    <!-- بطاقة: أساسيات الحاسوب -->
+    <article class="card" data-tags="حاسوب,أساسيات,hardware,computer">
+      <h3>أساسيات الحاسوب</h3>
+      <p>مكونات الحاسوب، أنظمة التشغيل، التعامل مع الملفات، والأمان الرقمي.</p>
+      <div class="actions">
+        <a class="btn-primary" href="course_computer.html">ابدأ التعلم</a>
+        <a class="btn-outline" href="#" onclick="showPreview('course_computer.html')">عرض معاينة</a>
+      </div>
+    </article>
+
+    <!-- بطاقة: برمجة Python -->
+    <article class="card" data-tags="برمجة,python,برمجة بايثون,code">
+      <h3>البرمجة (Python)</h3>
+      <p>من المبتدئ إلى المتقدم: المتغيرات، الدوال، OOP، مشاريع وتطبيقات ويب بسيطة.</p>
+      <div class="actions">
+        <a class="btn-primary" href="course_python.html">ابدأ التعلم</a>
+        <a class="btn-outline" href="#" onclick="showPreview('course_python.html')">عرض معاينة</a>
+      </div>
+    </article>
+
+    <!-- بطاقة: تصميم المواقع -->
+    <article class="card" data-tags="تصميم,html,css,javascript,web">
+      <h3>تصميم المواقع</h3>
+      <p>HTML, CSS, JavaScript — تصاميم متجاوبة، Flexbox، Grid ومشاريع عملية.</p>
+      <div class="actions">
+        <a class="btn-primary" href="course_web.html">ابدأ التعلم</a>
+        <a class="btn-outline" href="#" onclick="showPreview('course_web.html')">عرض معاينة</a>
+      </div>
+    </article>
+
+    <!-- بطاقة: الشبكات -->
+    <article class="card" data-tags="شبكات,network,security,vpn">
+      <h3>الشبكات والأمان الرقمي</h3>
+      <p>مفاهيم الشبكات، IP، بروتوكولات، جدران حماية، وتأمين الاتصال.</p>
+      <div class="actions">
+        <a class="btn-primary" href="course_network.html">ابدأ التعلم</a>
+        <a class="btn-outline" href="#" onclick="showPreview('course_network.html')">عرض معاينة</a>
+      </div>
+    </article>
+
+    <!-- بطاقة: قواعد البيانات -->
+    <article class="card" data-tags="قواعد بيانات,sql,mysql,sqlite,database">
+      <h3>قواعد البيانات</h3>
+      <p>مقدمة SQL، إنشاء الجداول، استعلامات متقدمة وربط قواعد البيانات بالتطبيقات.</p>
+      <div class="actions">
+        <a class="btn-primary" href="course_db.html">ابدأ التعلم</a>
+        <a class="btn-outline" href="#" onclick="showPreview('course_db.html')">عرض معاينة</a>
+      </div>
+    </article>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 موقع مهدي — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+  // فلترة بسيطة بحسب الكلمات المفتاحية داخل data-tags
+  function filterCourses(){
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#coursesGrid .card');
+    if(!q){ cards.forEach(c=>c.style.display='flex'); return; }
+    cards.forEach(c=>{
+      const tags = c.dataset.tags || '';
+      if(tags.toLowerCase().includes(q) || c.querySelector('h3').innerText.toLowerCase().includes(q)){
+        c.style.display='flex';
+      } else {
+        c.style.display='none';
+      }
+    });
+  }
+
+  // معاينة سريعة (تفتح صفحة الكورس في نافذة صغيرة)
+  function showPreview(url){
+    const w = 900, h = 600;
+    const left = (screen.width - w)/2;
+    const top = (screen.height - h)/2;
+    window.open(url,'preview','width='+w+',height='+h+',left='+left+',top='+top);
+  }
+
+  // Enter في بحث => تنفيذ الفلترة
+  document.getElementById('q').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') filterCourses();
+  });
+</script>
+
+</body>
+</html>

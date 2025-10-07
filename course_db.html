@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كورس قواعد البيانات</title>
+<style>
+  body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f5f7fa;
+    color:#0f172a;
+    direction:rtl;
+  }
+  header{
+    background:#7e22ce;
+    color:#fff;
+    padding:20px;
+    text-align:center;
+  }
+  header h1{margin:0;font-size:24px}
+  main{padding:20px;max-width:900px;margin:auto}
+  h2{color:#7e22ce;margin-top:30px}
+  section{
+    background:white;
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  }
+  a.back{
+    display:inline-block;
+    margin:20px 0;
+    text-decoration:none;
+    color:white;
+    background:#10b981;
+    padding:10px 16px;
+    border-radius:8px;
+  }
+  iframe{
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    border-radius:10px;
+    border:none;
+  }
+  code{
+    background:#f3f4f6;
+    padding:6px 8px;
+    border-radius:6px;
+    display:block;
+    margin:8px 0;
+  }
+  ul{padding:0 20px;margin-top:8px}
+
+  /* أزرار الاختبار */
+  #quiz button {
+    margin:6px;
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#7e22ce;
+    color:white;
+    font-size:15px;
+    transition:0.2s;
+  }
+  #quiz button:hover {
+    background:#9333ea;
+  }
+
+  footer{
+    text-align:center;
+    padding:20px;
+    color:#fff;
+    background:#7e22ce;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗄️ كورس قواعد البيانات (Databases)</h1>
+  <p>تعلم كيفية تخزين وتنظيم البيانات باحتراف</p>
+</header>
+
+<main>
+  <a href="index.html" class="back">⬅ العودة إلى الصفحة الرئيسية</a>
+
+  <section>
+    <h2>🔹 مقدمة</h2>
+    <p>
+      في هذا الكورس ستتعلم مفهوم قواعد البيانات (Database) وكيفية استخدامها لتخزين البيانات واسترجاعها بسهولة.  
+      مثل تخزين معلومات المستخدمين أو المنتجات أو المعاملات في المواقع والتطبيقات.
+    </p>
+  </section>
+
+  <section>
+    <h2>📘 الدرس 1: ما هي قاعدة البيانات؟</h2>
+    <p>
+      قاعدة البيانات هي مكان منظم لتخزين المعلومات بطريقة يمكن إدارتها واسترجاعها بسرعة.  
+      أكثر الأنواع استخدامًا:
+    </p>
+    <ul>
+      <li>SQL Databases مثل MySQL و PostgreSQL</li>
+      <li>NoSQL Databases مثل MongoDB</li>
+    </ul>
+    <iframe src="https://www.youtube.com/embed/FR4QIeZaPeM" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>⚙️ الدرس 2: لغة SQL</h2>
+    <p>
+      SQL هي اللغة المستخدمة للتعامل مع قواعد البيانات، مثل إنشاء الجداول وإضافة البيانات.  
+      مثال بسيط:
+    </p>
+    <code>
+      CREATE TABLE students (<br>
+      &nbsp;&nbsp;id INT AUTO_INCREMENT PRIMARY KEY,<br>
+      &nbsp;&nbsp;name VARCHAR(50),<br>
+      &nbsp;&nbsp;age INT<br>
+      );
+    </code>
+    <iframe src="https://www.youtube.com/embed/HXV3zeQKqGY" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>📋 الدرس 3: CRUD العمليات الأساسية</h2>
+    <p>
+      CRUD هي اختصار لأربع عمليات أساسية:
+    </p>
+    <ul>
+      <li><b>Create</b> — إنشاء بيانات جديدة</li>
+      <li><b>Read</b> — قراءة البيانات</li>
+      <li><b>Update</b> — تحديث البيانات</li>
+      <li><b>Delete</b> — حذف البيانات</li>
+    </ul>
+    <code>
+      INSERT INTO students (name, age) VALUES ('Mahdi', 21);<br>
+      SELECT * FROM students;<br>
+      UPDATE students SET age = 22 WHERE id = 1;<br>
+      DELETE FROM students WHERE id = 1;
+    </code>
+    <iframe src="https://www.youtube.com/embed/9Pzj7Aj25lw" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🔐 الدرس 4: ربط قواعد البيانات بالمواقع</h2>
+    <p>يمكن ربط قاعدة البيانات بالموقع باستخدام لغات مثل:</p>
+    <ul>
+      <li>PHP</li>
+      <li>Python (Django / Flask)</li>
+      <li>JavaScript (Node.js)</li>
+    </ul>
+    <p>الهدف هو تخزين بيانات المستخدمين أو عرضها على الموقع.</p>
+    <iframe src="https://www.youtube.com/embed/ENrzD9HAZK4" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🧠 الدرس 5: تصميم قاعدة بيانات احترافية</h2>
+    <p>التصميم الجيد لقاعدة البيانات مهم جدًا لسرعة الأداء وسهولة التطوير. استخدم مفاهيم مثل:</p>
+    <ul>
+      <li>Normalization — تنظيم الجداول وتجنب التكرار</li>
+      <li>Primary Keys — مفاتيح فريدة لكل سجل</li>
+      <li>Relationships — العلاقات بين الجداول (واحد لواحد، واحد لعدة...)</li>
+    </ul>
+    <iframe src="https://www.youtube.com/embed/ztHopE5Wnpc" allowfullscreen></iframe>
+  </section>
+
+  <section>
+    <h2>🎯 الخلاصة</h2>
+    <p>
+      بعد هذا الكورس أصبحت قادرًا على إنشاء وإدارة قواعد بيانات حقيقية.  
+      يمكنك الآن تعلم:
+    </p>
+    <ul>
+      <li>تصميم أنظمة كاملة باستخدام MySQL وPHP</li>
+      <li>العمل مع MongoDB وNode.js</li>
+      <li>تطوير تطبيقات تعتمد على البيانات</li>
+    </ul>
+  </section>
+
+  <!-- 🧩 قسم الاختبار -->
+  <section id="quiz">
+    <h2>🧠 اختبار قصير</h2>
+    <p>ما اللغة المستخدمة لإدارة قواعد البيانات العلائقية (مثل MySQL)؟</p>
+
+    <button onclick="checkAnswer(true)">SQL</button>
+    <button onclick="checkAnswer(false)">HTML</button>
+    <button onclick="checkAnswer(false)">Python</button>
+
+    <p id="result" style="margin-top:15px;font-weight:bold;"></p>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 موقع مهدي — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function checkAnswer(isCorrect) {
+  const result = document.getElementById('result');
+  if (isCorrect) {
+    result.textContent = "إجابة صحيحة 🎉 أحسنت!";
+    result.style.color = "green";
+  } else {
+    result.textContent = "إجابة خاطئة ❌ حاول مرة أخرى";
+    result.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>
